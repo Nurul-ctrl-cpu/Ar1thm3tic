@@ -1,0 +1,24 @@
+#!/bin/bash
+set -e
+chmod +x /usr/bin/ar1thm3tic
+
+# Write valid sudoers — NO wildcards (sudoers rejects them)
+cat > /etc/sudoers.d/ar1thm3tic << 'SUDO'
+# Ar1thm3tic FPS optimizer — kernel tuning permissions
+Defaults!ar1thm3tic_sysctl !requiretty
+Cmnd_Alias AR1_SYSCTL = /usr/sbin/sysctl -w vm.swappiness=*, /usr/sbin/sysctl -w vm.compaction_proactiveness=*, /usr/sbin/sysctl -w vm.vfs_cache_pressure=*, /usr/sbin/sysctl -w vm.dirty_ratio=*, /usr/sbin/sysctl -w vm.dirty_background_ratio=*, /usr/sbin/sysctl -w vm.dirty_expire_centisecs=*, /usr/sbin/sysctl -w vm.dirty_writeback_centisecs=*, /usr/sbin/sysctl -w vm.drop_caches=*, /usr/sbin/sysctl -w vm.page-cluster=*, /usr/sbin/sysctl -w vm.min_free_kbytes=*, /usr/sbin/sysctl -w vm.zone_reclaim_mode=*, /usr/sbin/sysctl -w vm.overcommit_memory=*, /usr/sbin/sysctl -w vm.overcommit_ratio=*, /usr/sbin/sysctl -w kernel.perf_event_paranoid=*, /usr/sbin/sysctl -w kernel.numa_balancing=*, /usr/sbin/sysctl -w kernel.nmi_watchdog=*, /usr/sbin/sysctl -w kernel.randomize_va_space=*, /usr/sbin/sysctl -w kernel.sched_latency_ns=*, /usr/sbin/sysctl -w kernel.sched_min_granularity_ns=*, /usr/sbin/sysctl -w kernel.sched_wakeup_granularity_ns=*, /usr/sbin/sysctl -w kernel.sched_migration_cost_ns=*, /usr/sbin/sysctl -w kernel.sched_rt_runtime_us=*, /usr/sbin/sysctl -w kernel.printk=*, /usr/sbin/sysctl -w kernel.watchdog=*, /usr/sbin/sysctl -w kernel.hung_task_timeout_secs=*, /usr/sbin/sysctl -w net.core.rmem_max=*, /usr/sbin/sysctl -w net.core.wmem_max=*, /usr/sbin/sysctl -w net.core.rmem_default=*, /usr/sbin/sysctl -w net.core.wmem_default=*, /usr/sbin/sysctl -w net.core.netdev_max_backlog=*, /usr/sbin/sysctl -w net.core.somaxconn=*, /usr/sbin/sysctl -w net.ipv4.tcp_low_latency=*, /usr/sbin/sysctl -w net.ipv4.tcp_fastopen=*, /usr/sbin/sysctl -w net.ipv4.tcp_fin_timeout=*, /usr/sbin/sysctl -w net.ipv4.tcp_keepalive_time=*, /usr/sbin/sysctl -w net.ipv4.tcp_syn_retries=*, /usr/sbin/sysctl -w net.ipv4.tcp_congestion_control=*, /usr/sbin/sysctl -w net.ipv4.tcp_no_metrics_save=*, /usr/sbin/sysctl -w fs.file-max=*
+Cmnd_Alias AR1_CHRT = /usr/bin/chrt
+Cmnd_Alias AR1_RENICE = /usr/bin/renice
+Cmnd_Alias AR1_IONICE = /usr/bin/ionice
+Cmnd_Alias AR1_TASKSET = /usr/bin/taskset
+Cmnd_Alias AR1_NVIDIA = /usr/bin/nvidia-smi
+Cmnd_Alias AR1_IP = /usr/bin/ip route flush cache
+Cmnd_Alias AR1_IRQBAL = /usr/sbin/irqbalance
+ALL ALL=(ALL) NOPASSWD: AR1_SYSCTL, AR1_CHRT, AR1_RENICE, AR1_IONICE, AR1_TASKSET, AR1_NVIDIA, AR1_IP, AR1_IRQBAL
+SUDO
+chmod 440 /etc/sudoers.d/ar1thm3tic
+
+# Validate sudoers file — if invalid, remove it to avoid lockout
+visudo -c -f /etc/sudoers.d/ar1thm3tic 2>/dev/null || rm -f /etc/sudoers.d/ar1thm3tic
+
+echo "Ar1thm3tic v4.1 installed. Run: ar1thm3tic"

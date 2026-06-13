@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /usr/lib/ar1thm3tic
+exec python3 main.py "$@"

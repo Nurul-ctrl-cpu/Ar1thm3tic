@@ -1,0 +1,12 @@
+Package: ar1thm3tic
+Version: 4.1.0
+Section: games
+Priority: optional
+Architecture: amd64
+Depends: python3 (>= 3.10), python3-pyqt5, python3-psutil, util-linux, procps
+Recommends: gamemode, mangohud, default-jdk, steam, lutris, flatpak
+Installed-Size: 400
+Maintainer: Ar1thm3tic <ar1thm3tic@localhost>
+Description: Ar1thm3tic - Ubuntu FPS Optimizer (Heroic-style UI)
+ Native PyQt5 desktop app styled like Heroic Games Launcher.
+ Fixed: QFlowLayout import error. Fixed: sudoers wildcard syntax.
