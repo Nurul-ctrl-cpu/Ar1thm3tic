@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+pkill -f "/usr/lib/ar1thm3tic/main.py" 2>/dev/null || true
+rm -f /etc/sudoers.d/ar1thm3tic

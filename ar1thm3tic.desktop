@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Ar1thm3tic
+GenericName=FPS Optimizer
+Comment=Ubuntu FPS Optimizer - Heroic-style UI
+Exec=ar1thm3tic
+Icon=ar1thm3tic
+Terminal=false
+Categories=Game;Utility;System;
+Keywords=fps;game;boost;optimize;minecraft;performance;
+StartupNotify=true
+StartupWMClass=Ar1thm3tic
